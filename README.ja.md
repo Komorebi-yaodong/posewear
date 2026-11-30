@@ -16,7 +16,7 @@
 [![License: MIT](https://img.shields.io/badge/license-MIT-111111?style=flat)](LICENSE)
 [![GitHub stars](https://img.shields.io/github/stars/atuizz/posewear?style=flat&color=111111)](https://github.com/atuizz/posewear/stargazers)
 
-**[オンライン版](https://posewear.pages.dev/)** · [主な特徴](#主な特徴) · [素材集一覧](#12-の素材集一覧) · [生成方法](#選べる-3-つの生成方法) · [ローカル起動](#ローカルで動かす) · [简体中文](README.md) · [English](README.en.md) · [Tiếng Việt](README.vi.md) · [Türkçe](README.tr.md) · [更新履歴](CHANGELOG.md)
+**[オンライン版](https://posewear.pages.dev/)** · [主な特徴](#主な特徴) · [素材集一覧](#12-の素材集一覧) · [生成方法](#選べる-3-つの生成方法) · [ローカル起動](#ローカルで動かす) · [デプロイ](#cloudflare-pages-にワンクリックでデプロイ) · [简体中文](README.md) · [English](README.en.md) · [Tiếng Việt](README.vi.md) · [Türkçe](README.tr.md) · [更新履歴](CHANGELOG.md)
 
 <br>
 
@@ -177,6 +177,24 @@ npm start
 | `Esc` | プレビュー・比較・レシピ・クロッキー・パレットを閉じる／集中モード終了 |
 
 </details>
+
+---
+
+## Cloudflare Pages にワンクリックでデプロイ
+
+自分のドメインで PoseWear を使いたい場合は、このフォークに含まれる GitHub Actions が使えます。初回設定が済めば、**Run workflow** を押すだけ。手元で素材をそろえたり、ビルドしたりする必要はありません。
+
+1. **Pages プロジェクトを 2 つ作成**：同じ Cloudflare アカウントで [Direct Upload プロジェクト](https://developers.cloudflare.com/pages/get-started/direct-upload/)を 2 つ作成し、どちらも本番ブランチを `main` にします。既定の名前は `komo-posewear`（メインサイトと Pages Functions）と `komo-posewear-assets`（画像素材サイト）です。別の名前を使う場合は、[デプロイ用ワークフロー](.github/workflows/deploy-pages.yml)内の 2 か所の `--project-name` を実際の名前に合わせてください。Cloudflare 側の Git 連携は不要です。
+2. **GitHub で設定**：このリポジトリをフォークし、**Settings → Secrets and variables → Actions** に次の 4 項目を追加します。URL は `https://` から始まる完全なアドレスを指定してください。Pages が割り当てたドメインでも、設定済みの独自ドメインでも使えます。
+
+   | 種類 | 名前 | 設定値 |
+   | :--- | :--- | :--- |
+   | Variable | `POSEWEAR_SITE` | メインサイトの URL |
+   | Variable | `POSEWEAR_ASSET_HOST` | 画像素材サイトの URL |
+   | Secret | `CLOUDFLARE_ACCOUNT_ID` | 2 つの Pages プロジェクトが属する Cloudflare アカウントの ID |
+   | Secret | `CLOUDFLARE_API_TOKEN` | 対象アカウントに限定した、**Account → Cloudflare Pages → Edit** 権限付きの API トークン |
+
+3. **デプロイ**：フォーク先の **Actions** でワークフローを有効にし、**Deploy PoseWear to Cloudflare Pages → Run workflow** を選んで、ブランチに `main` を指定します。素材のダウンロード、ビルド、出力チェックを行い、素材サイト、メインサイトの順に公開します。以降は `main` への push でも自動でデプロイされます。
 
 ---
 

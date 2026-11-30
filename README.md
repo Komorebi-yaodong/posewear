@@ -16,7 +16,7 @@
 [![License: MIT](https://img.shields.io/badge/license-MIT-111111?style=flat)](LICENSE)
 [![GitHub stars](https://img.shields.io/github/stars/atuizz/posewear?style=flat&color=111111)](https://github.com/atuizz/posewear/stargazers)
 
-**[在线体验](https://posewear.pages.dev/)** · [核心亮点](#核心亮点) · [素材库一览](#12-个素材库一览) · [生图方式](#三种生图方式) · [本地运行](#本地运行) · [English](README.en.md) · [日本語](README.ja.md) · [Tiếng Việt](README.vi.md) · [Türkçe](README.tr.md) · [更新日志](CHANGELOG.md)
+**[在线体验](https://posewear.pages.dev/)** · [核心亮点](#核心亮点) · [素材库一览](#12-个素材库一览) · [生图方式](#三种生图方式) · [本地运行](#本地运行) · [一键部署](#一键部署到-cloudflare-pages) · [English](README.en.md) · [日本語](README.ja.md) · [Tiếng Việt](README.vi.md) · [Türkçe](README.tr.md) · [更新日志](CHANGELOG.md)
 
 <br>
 
@@ -177,6 +177,24 @@ npm start
 | `Esc` | 关闭灯箱、同屏对比、方案窗、速写、命令面板或退出专注画布 |
 
 </details>
+
+---
+
+## 一键部署到 Cloudflare Pages
+
+想把衣姿部署到自己的域名？这个 fork 自带 GitHub Actions。首次配置好后，点一次 **Run workflow** 就可以发布，不用在本地准备素材或构建。
+
+1. **准备两个 Pages 项目**：在同一个 Cloudflare 账号下创建 [Direct Upload 项目](https://developers.cloudflare.com/pages/get-started/direct-upload/)，生产分支均为 `main`。默认项目名是 `komo-posewear`（主站和 Pages Functions）与 `komo-posewear-assets`（图片素材站）。如果项目用了别的名字，把[部署工作流](.github/workflows/deploy-pages.yml)里两处 `--project-name` 改成对应的实际项目名。不用在 Cloudflare 连接 Git 仓库。
+2. **在 GitHub 填好配置**：Fork 本仓库，在 **Settings → Secrets and variables → Actions** 添加以下四项。网址填完整的 `https://` 地址，用 Pages 分配的域名或已绑定的自定义域名都可以。
+
+   | 类型 | 名称 | 填什么 |
+   | :--- | :--- | :--- |
+   | Variable | `POSEWEAR_SITE` | 主站网址 |
+   | Variable | `POSEWEAR_ASSET_HOST` | 图片素材站网址 |
+   | Secret | `CLOUDFLARE_ACCOUNT_ID` | 两个 Pages 项目所在的 Cloudflare 账号 ID |
+   | Secret | `CLOUDFLARE_API_TOKEN` | 仅授权该账号的 API Token，权限为 **Account → Cloudflare Pages → Edit** |
+
+3. **点一次发布**：在 fork 的 **Actions** 页面启用工作流，选择 **Deploy PoseWear to Cloudflare Pages → Run workflow**，分支选 `main`。工作流会下载素材、构建并校验产物，先发素材站，再发主站。之后推送到 `main` 也会自动部署。
 
 ---
 

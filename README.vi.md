@@ -16,7 +16,7 @@
 [![License: MIT](https://img.shields.io/badge/license-MIT-111111?style=flat)](LICENSE)
 [![GitHub stars](https://img.shields.io/github/stars/atuizz/posewear?style=flat&color=111111)](https://github.com/atuizz/posewear/stargazers)
 
-**[Dùng trực tuyến](https://posewear.pages.dev/)** · [Điểm nổi bật](#điểm-nổi-bật) · [12 thư viện](#tổng-quan-12-thư-viện) · [Cách tạo ảnh](#ba-cách-tạo-ảnh) · [Chạy cục bộ](#chạy-cục-bộ) · [简体中文](README.md) · [English](README.en.md) · [日本語](README.ja.md) · [Türkçe](README.tr.md) · [Nhật ký thay đổi](CHANGELOG.md)
+**[Dùng trực tuyến](https://posewear.pages.dev/)** · [Điểm nổi bật](#điểm-nổi-bật) · [12 thư viện](#tổng-quan-12-thư-viện) · [Cách tạo ảnh](#ba-cách-tạo-ảnh) · [Chạy cục bộ](#chạy-cục-bộ) · [Triển khai](#triển-khai-lên-cloudflare-pages-chỉ-với-một-lần-bấm) · [简体中文](README.md) · [English](README.en.md) · [日本語](README.ja.md) · [Türkçe](README.tr.md) · [Nhật ký thay đổi](CHANGELOG.md)
 
 <br>
 
@@ -177,6 +177,24 @@ Mở `http://127.0.0.1:8787/`. Duyệt thư viện, lưu yêu thích và sao ch�
 | `Esc` | Đóng trình xem lớn, so sánh, công thức, ký họa, bảng lệnh hoặc thoát chế độ tập trung |
 
 </details>
+
+---
+
+## Triển khai lên Cloudflare Pages chỉ với một lần bấm
+
+Muốn chạy PoseWear trên tên miền của riêng bạn? Bản fork này có sẵn quy trình GitHub Actions. Sau lần thiết lập đầu tiên, chỉ cần bấm **Run workflow** để triển khai, không cần tải ảnh hay dựng trang trên máy.
+
+1. **Tạo hai dự án Pages**: Tạo hai [dự án Direct Upload](https://developers.cloudflare.com/pages/get-started/direct-upload/) trong cùng một tài khoản Cloudflare, cả hai dùng `main` làm nhánh chính thức. Tên mặc định là `komo-posewear` (trang chính và Pages Functions) và `komo-posewear-assets` (trang chứa ảnh). Nếu dùng tên khác, sửa hai tham số `--project-name` trong [quy trình triển khai](.github/workflows/deploy-pages.yml) cho khớp với tên đã tạo. Không cần kết nối kho Git trên Cloudflare.
+2. **Cấu hình trên GitHub**: Fork kho này rồi thêm bốn mục dưới đây trong **Settings → Secrets and variables → Actions**. Điền URL đầy đủ bắt đầu bằng `https://`: dùng tên miền Pages cấp hoặc tên miền riêng đã gắn với dự án đều được.
+
+   | Loại | Tên | Giá trị |
+   | :--- | :--- | :--- |
+   | Variable | `POSEWEAR_SITE` | URL trang chính |
+   | Variable | `POSEWEAR_ASSET_HOST` | URL trang chứa ảnh |
+   | Secret | `CLOUDFLARE_ACCOUNT_ID` | ID tài khoản Cloudflare chứa cả hai dự án Pages |
+   | Secret | `CLOUDFLARE_API_TOKEN` | Token API chỉ cấp cho tài khoản đó, với quyền **Account → Cloudflare Pages → Edit** |
+
+3. **Triển khai**: Bật quy trình trong tab **Actions** của bản fork, chọn **Deploy PoseWear to Cloudflare Pages → Run workflow** rồi chọn nhánh `main`. Quy trình sẽ tải ảnh, dựng và kiểm tra đầu ra, sau đó triển khai trang chứa ảnh trước rồi đến trang chính. Những lần push lên `main` sau đó cũng tự động triển khai.
 
 ---
 

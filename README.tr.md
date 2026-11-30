@@ -16,7 +16,7 @@
 [![Lisans: MIT](https://img.shields.io/badge/lisans-MIT-111111?style=flat)](LICENSE)
 [![GitHub yıldızları](https://img.shields.io/github/stars/atuizz/posewear?style=flat&color=111111)](https://github.com/atuizz/posewear/stargazers)
 
-**[Canlı Site](https://posewear.pages.dev/)** · [Öne Çıkanlar](#%C3%B6ne-%C3%A7%C4%B1kanlar) · [Kitaplıklar](#bir-bak%C4%B1%C5%9Fta-on-iki-kitapl%C4%B1k) · [Oluşturma Modları](#g%C3%B6rsel-olu%C5%9Fturman%C4%B1n-%C3%BC%C3%A7-yolu) · [Yerelde Çalıştır](#yerelde-%C3%A7al%C4%B1%C5%9Ft%C4%B1r) · [简体中文](README.md) · [English](README.en.md) · [日本語](README.ja.md) · [Tiếng Việt](README.vi.md) · [Değişiklik Günlüğü](CHANGELOG.md)
+**[Canlı Site](https://posewear.pages.dev/)** · [Öne Çıkanlar](#%C3%B6ne-%C3%A7%C4%B1kanlar) · [Kitaplıklar](#bir-bak%C4%B1%C5%9Fta-on-iki-kitapl%C4%B1k) · [Oluşturma Modları](#g%C3%B6rsel-olu%C5%9Fturman%C4%B1n-%C3%BC%C3%A7-yolu) · [Yerelde Çalıştır](#yerelde-%C3%A7al%C4%B1%C5%9Ft%C4%B1r) · [Dağıtım](#cloudflare-pages-ile-tek-t%C4%B1kla-da%C4%9F%C4%B1t%C4%B1m) · [简体中文](README.md) · [English](README.en.md) · [日本語](README.ja.md) · [Tiếng Việt](README.vi.md) · [Değişiklik Günlüğü](CHANGELOG.md)
 
 <br>
 
@@ -177,6 +177,24 @@ npm start
 | `Esc` | Işık kutusunu, Karşılaştırma'yı, Tarifler'i, Eskiz'i, Komut Paleti'ni kapat veya Odak modundan çık |
 
 </details>
+
+---
+
+## Cloudflare Pages ile Tek Tıkla Dağıtım
+
+PoseWear'ı kendi alan adınızda çalıştırmak ister misiniz? Bu fork, hazır bir GitHub Actions iş akışıyla gelir. İlk kurulumdan sonra dağıtım için **Run workflow** düğmesine basmanız yeterli; görselleri yerelde indirmeniz veya siteyi derlemeniz gerekmez.
+
+1. **İki Pages projesi oluşturun**: Aynı Cloudflare hesabında iki [Direct Upload projesi](https://developers.cloudflare.com/pages/get-started/direct-upload/) oluşturun ve ikisinde de üretim dalı olarak `main` seçin. Varsayılan adlar `komo-posewear` (ana site ve Pages Functions) ile `komo-posewear-assets` (görsel dosyalarının sitesi). Başka adlar kullanırsanız [dağıtım iş akışındaki](.github/workflows/deploy-pages.yml) iki `--project-name` değerini proje adlarınızla eşleştirin. Cloudflare'da Git bağlantısı kurmanız gerekmez.
+2. **GitHub ayarlarını girin**: Bu deponun bir fork'unu oluşturun ve **Settings → Secrets and variables → Actions** bölümüne aşağıdaki dört girdiyi ekleyin. `https://` ile başlayan tam URL'leri kullanın. Pages'in verdiği alan adlarını veya projelere daha önce bağladığınız özel alan adlarını girebilirsiniz.
+
+   | Tür | Ad | Değer |
+   | :--- | :--- | :--- |
+   | Variable | `POSEWEAR_SITE` | Ana sitenin URL'si |
+   | Variable | `POSEWEAR_ASSET_HOST` | Görsel dosyalarının barındırıldığı sitenin URL'si |
+   | Secret | `CLOUDFLARE_ACCOUNT_ID` | İki Pages projesinin bağlı olduğu Cloudflare hesabının kimliği |
+   | Secret | `CLOUDFLARE_API_TOKEN` | Yalnızca o hesapla sınırlı, **Account → Cloudflare Pages → Edit** iznine sahip API belirteci |
+
+3. **Dağıtın**: Fork'unuzun **Actions** sekmesinde iş akışlarını etkinleştirin, **Deploy PoseWear to Cloudflare Pages → Run workflow** seçeneğini açın ve `main` dalını seçin. İş akışı görselleri indirir, siteyi derleyip çıktıyı kontrol eder; önce görsel sitesini, sonra ana siteyi yayımlar. Daha sonra `main` dalına yapılan push'lar da otomatik dağıtılır.
 
 ---
 

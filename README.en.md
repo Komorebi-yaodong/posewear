@@ -16,7 +16,7 @@
 [![License: MIT](https://img.shields.io/badge/license-MIT-111111?style=flat)](LICENSE)
 [![GitHub stars](https://img.shields.io/github/stars/atuizz/posewear?style=flat&color=111111)](https://github.com/atuizz/posewear/stargazers)
 
-**[Live Site](https://posewear.pages.dev/)** · [Highlights](#highlights) · [Libraries](#twelve-libraries-at-a-glance) · [Generation Modes](#three-ways-to-generate) · [Run Locally](#run-locally) · [简体中文](README.md) · [日本語](README.ja.md) · [Tiếng Việt](README.vi.md) · [Türkçe](README.tr.md) · [Changelog](CHANGELOG.md)
+**[Live Site](https://posewear.pages.dev/)** · [Highlights](#highlights) · [Libraries](#twelve-libraries-at-a-glance) · [Generation Modes](#three-ways-to-generate) · [Run Locally](#run-locally) · [Deploy](#one-click-deploy-to-cloudflare-pages) · [简体中文](README.md) · [日本語](README.ja.md) · [Tiếng Việt](README.vi.md) · [Türkçe](README.tr.md) · [Changelog](CHANGELOG.md)
 
 <br>
 
@@ -177,6 +177,24 @@ Open `http://127.0.0.1:8787/`. Browsing, favorites, and copying require no accou
 | `Esc` | Close lightbox, Compare, Recipes, Gesture Studio, Command Palette, or exit Zen Focus |
 
 </details>
+
+---
+
+## One-Click Deploy to Cloudflare Pages
+
+Want to run PoseWear on your own domain? This fork ships a GitHub Actions workflow. After a one-time setup, click **Run workflow** to deploy — no local asset downloads or build needed.
+
+1. **Create two Pages projects**: Create two [Direct Upload projects](https://developers.cloudflare.com/pages/get-started/direct-upload/) in the same Cloudflare account, both with `main` as the production branch. The default names are `komo-posewear` (main site and Pages Functions) and `komo-posewear-assets` (image assets). If you use different names, change the two `--project-name` values in the [deploy workflow](.github/workflows/deploy-pages.yml) to match. No Git connection in Cloudflare is needed.
+2. **Configure GitHub**: Fork this repository and add the four entries below under **Settings → Secrets and variables → Actions**. Use full `https://` URLs: either the domains assigned by Pages or custom domains already attached to the projects.
+
+   | Type | Name | Value |
+   | :--- | :--- | :--- |
+   | Variable | `POSEWEAR_SITE` | Main site URL |
+   | Variable | `POSEWEAR_ASSET_HOST` | Image asset site URL |
+   | Secret | `CLOUDFLARE_ACCOUNT_ID` | ID of the Cloudflare account that owns both Pages projects |
+   | Secret | `CLOUDFLARE_API_TOKEN` | API token scoped to that account with **Account → Cloudflare Pages → Edit** permission |
+
+3. **Deploy**: Enable workflows in your fork's **Actions** tab, choose **Deploy PoseWear to Cloudflare Pages → Run workflow**, and select `main`. The workflow downloads the assets, builds and checks the output, then deploys the asset site first and the main site second. Future pushes to `main` deploy automatically.
 
 ---
 
