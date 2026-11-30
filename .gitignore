@@ -19,3 +19,7 @@ tests/screenshots/
 indexnow.key
 urls.txt
 .indexnow-state.json
+
+# AI Context & Local Progress
+/进度.md
+/项目AGENT.md
