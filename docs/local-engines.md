@@ -10,9 +10,17 @@
 
 自带工作流加载你在界面上选定的 checkpoint，使用一张参考图。画幅选「自动」会沿用参考图比例，手动选比例会居中裁切到对应画幅。[查看工作流](comfyui/img2img-api.json)
 
-### 自定义多参考图工作流
+### 附带与自定义多参考图工作流
 
-若要同时使用人物、服装与姿势，请在 ComfyUI 中连接自己的多图工作流，按下表设置节点标题，导出为 API 格式的 JSON，再重新启动 PoseWear。
+仓库在 `docs/comfyui/` 下提供了三份可直接修改模型文件名后使用的 API 模板：
+
+| 模板文件 | 参考图数量 | 适用场景 |
+| --- | --- | --- |
+| [`img2img-api.json`](comfyui/img2img-api.json) | 1 张 | 默认图生图预设（支持自动或指定画幅）。 |
+| [`depth-controlnet-api.json`](comfyui/depth-controlnet-api.json) | 1 张 | 搭配衣姿**深度姿势库**使用 ControlNet Depth 控图，核显或中小显存也更稳。 |
+| [`multi-ref-qwen-edit-api.json`](comfyui/multi-ref-qwen-edit-api.json) | 3 张 | 人物 + 服装 + 姿势三图联动，基于 ComfyUI 原生 `TextEncodeQwenImageEditPlus`（Qwen-Image-Edit 2509 / 2511）。 |
+
+若要使用上述模板或自己的多图工作流，请替换模板中的模型文件名（或按下表在 ComfyUI 中设置节点标题并导出 API JSON），再重新启动 PoseWear：
 
 ```sh
 POSEWEAR_LOCAL_ENGINE=comfyui \
@@ -22,7 +30,7 @@ npm start
 
 | 节点标题 | 工作台如何使用 |
 | --- | --- |
-| `PoseWear Prompt` | 把最终提示词写入该节点的 `text` 输入。 |
+| `PoseWear Prompt` | 把最终提示词写入该节点的 `text`（如 `CLIPTextEncode`）或 `prompt`（如 `TextEncodeQwenImageEditPlus`）输入。 |
 | `PoseWear Image 1`、`PoseWear Image 2` … | 按顺序绑定到 `LoadImage` 节点。输入顺序为人物、服装、姿势、表情、其他素材。节点数量须匹配本次生成实际传入的图片数量。 |
 | `PoseWear Output` | 从这个输出节点读取一张生成图片。 |
 | `PoseWear Size`（可选） | 选择指定画幅时写入 `width` 和 `height`。自动画幅使用工作流本身的尺寸设置。 |
@@ -40,5 +48,18 @@ POSEWEAR_LOCAL_ENGINE=sd-cpp npm start
 ```
 
 工作台通过 `/v1/models` 检查连接，有参考图时把每张图作为一个 `image[]` 字段交给 `/v1/images/edits`，纯提示词则使用 `/v1/images/generations`。模型和构建版本决定可以使用的参考图数量与出图效果。[sd-server 接口文档](https://github.com/leejet/stable-diffusion.cpp/blob/master/examples/server/api.md)
+
+### 核显参考耗时与控图建议（社区实测）
+
+在 AMD 780M 核显 + Vulkan 后端上的参考表现（来自议题 #23 社区实测）：
+
+| 模型 | 分辨率 | 纯文生图 | 带 1 张参考图 |
+| --- | --- | --- | --- |
+| SD 1.5（`chilloutmix_NiPrunedFp16Fix.safetensors`） | `512×768` | ~20 秒 | ~1 分钟 |
+| Flux-2-Klein-4B-Q4_K_S | `1024×1024` | ~1 分钟 | ~2 分钟以上 |
+
+- **参考图数量**：在显存或内存带宽受限的本机设备上，建议优先使用**单张参考图**（其余服装/氛围写进提示词，或分两轮迭代），比一次送入 3–4 张参考图更稳、更快。
+- **姿态控图更自然**：若觉得纯骨架/线稿 ControlNet 姿态偏僵硬，可点击姿势卡片左上角一键切换至同视角的**深度姿势图（Depth）**并配合 [`depth-controlnet-api.json`](comfyui/depth-controlnet-api.json)；使用线稿时建议将 ControlNet 权重调低至 `0.6–0.7` 或提前结束控制步数。
+- **线上站直连本机 OpenAI 兼容网关**：除 `npm start` 本机桥接外，也可以直接在在线工作台 → 设置 →「自定义中转」中点击 **「本机网关」** 快捷预设，直连本机回环地址（`http://127.0.0.1:<端口>`，如社区分享的 OpenAI 兼容 ComfyUI 网关）；线上 CSP 与前端校验均已放行本机回环 HTTP。
 
 两个引擎都可以通过 `POSEWEAR_LOCAL_URL` 指定其他回环端口。工作台通过本机预览进程把提示词和选中图片送给本机服务。首次载入公开图库仍需联网。[GitHub 议题 #23](https://github.com/atuizz/posewear/issues/23)

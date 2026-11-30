@@ -6,6 +6,34 @@
 
 ## 简体中文
 
+### 2026-11-29 · v1.5.2
+
+- **工作台独立「发型 / 场景」素材区与本地上传**（感谢 [@Char1e5Chen](https://github.com/Char1e5Chen) 建议 #36）：在工作台左侧新增独立的发型与场景素材卡片（`#wbHair` / `#wbScene`），支持从图库选材及本地图片上传/拖拽上传（每类上限 2 张），自动接入无限空间画布、参考拼图导出与生成记录回存复用；新增规范图序（发型 → 场景 → 其他）与中英双语发型/场景专用提示词，补全五语词条与全量回归测试。
+- **本机引擎文档补全**（#23）：在 `docs/local-engines.md` 补充 AMD 780M + Vulkan 实测模型（`chilloutmix_NiPrunedFp16Fix.safetensors`）、ControlNet 深度图与线稿权重建议，以及「本机网关」快捷预设直连说明。
+
+### 2026-11-28 · v1.5.1
+
+- **无限空间画布生产级打磨**：适配 macOS / 笔记本触控板平滑指数缩放、双指斜向平移与平板双指捏合缩放；新增 `ResizeObserver` 处理隐藏标签切入与视野重算；支持 360° 左右动态端口贝塞尔连线、成品迭代节点自由拖拽/点击对比与防重叠垂直间距、输出预览节点一键直下（`↓`）及实时状态联动（提示词/便签/生成中同步）；修复 `Space` 拖拽误触页面滚动与失焦卡滞，以及移动端紧凑模式精简冗余按钮。
+- **滤镜校准、安全校验与全站回归**：校准纯 SVG 剪影（`#pwSil`）与三阶明度块面（`#pwNotan3`）阈值，使浅色棚拍背景保持纯白而人物轮廓更锐利；加固造型方案 JSON 导入校验（2MB 体积上限、槽位字段清洗与空导入拦截）；修复卡片缩放手柄 DOM 语义与五语纯提示词方案翻译，全部 **23 项**离线与全站回归套件（含 `v12`–`v18`、`studio-regressions`、`studio-materials-regressions`）100% 全绿通过。
+
+### 2026-11-28 · v1.5.0
+
+- **无限空间画布工作台（Infinite Spatial Canvas Studio）**：将中心参考画板全面升级为支持滚轮居中缩放（`35%–240%`）与自由平移的无限空间画布，动态点阵背景随视角跟随；支持自由拖拽排布与右下角缩放参考卡、卡片悬浮操作条（替换 / 切视角 / 画布镜像 / 移除）、**可注入提示词的导演便签**（支持双击空白处添加并一键切换 `↳ 提示词` 实时注入）、自动连接的**语义贝塞尔连线**、随画幅实时变化的**输出预览节点与成品回钉迭代**，以及一键整理（Tidy）、适配视野（`0`）与全屏专注画布（Zen Focus）模式；560px 以下移动端自动切换零溢出紧凑流式排版。
+- **2–4 图同屏参考对比工作室（Compare Studio）**：新增 `src/compare.js`，支持从批量栏、悬浮创作台或 `⌘K` 一键同屏对比 2–4 项参考，提供同步镜像（`H`）、构图参考线（`G`）、灰度 / 三阶明度块面（`B`）、剪影轮廓（`U`）与线稿↔深度图切换（`V`），并支持单卡原地切视角、收藏、复制与跳转大图。
+- **绘画专业视觉检视升级**：新增纯 SVG `<filter>` 实现的**三阶明度块面（Notan）**与**剪影轮廓检查（`U`）**，零 Canvas CORS 污染、严格 CSP 兼容并支持深度图专属反色剪影；覆盖灯箱、速写练习与同屏对比三大场景。
+- **造型方案与角色档案（Studio Recipes）**：新增 `src/recipes.js`（持久化于 `localStorage['wbRecipes']`，上限 60 条），支持保存常用人物/服饰/场景/画风/镜头/避坑词搭配、缩略图预览、**「保留当前姿势」只换角色与服饰**、删除撤销及 JSON 备份导入导出。
+- **创作力与多生态导出扩展**：工作台画风扩充至 **12 种**（新增杂志画报、游戏原画、角色三视图、黑白漫画、3D 手办、霓虹夜色），新增 **9 档镜头景别/焦段**、**负向避坑词（含一键填入常用）**、**参考拼图直拷剪贴板（Copy PNG）**，以及一键导出 **Midjourney / SD·NovelAI 标签 / 结构化 JSON** 提示词格式。
+- **2026 前沿生图模型、自定义中转预设 & ComfyUI 多图模板**：更新 OpenAI（`gpt-image-2.5`）、Gemini（`gemini-nano-banana-2.1` / `3.1`）、豆包 Seedream `5.5 / 5.0` 模型列表，新增 5 组自定义中转快捷预设（xAI Grok / FLUX.2 / Qwen-Image / Gemini 中转 / 本机网关）；本机引擎适配 `inputs.prompt` 节点字段，随仓附带 `depth-controlnet-api.json` 与 `multi-ref-qwen-edit-api.json`（人物+服饰+姿势三图 Qwen-Image-Edit）工作流模板。
+- **土耳其语（Türkçe）界面与文档 & Windows 兼容**：合并社区贡献的土耳其语全站界面与 `README.tr.md`（感谢 [@Burakceliks](https://github.com/Burakceliks) #32），补全全部新增功能的中/英/日/越/土五语词条与端到端回归测试（14 项离线套件全绿），并修复 Windows 离线测试兼容（#33）。
+
+### 2026-11-25 · v1.4.0
+
+- **画师级大图检视台**：新增 2× 缩放拖拽（`Z` / 双击）、水平镜像（`H`）、三分与中心红轴构图参考线（`G`）、灰度明度检查（`B`）、彩色参考图中心加权 5 色自动取色板（点击复制 `#HEX`）及线稿 × 深度图同视角实时卷帘对比（`V`）。
+- **全屏速写定时练习（Gesture Studio）**：基于当前筛选结果进入无干扰定时练习，支持 `30s / 60s / 2m / 5m` 与 `5 / 10 / 20 / 无限` 张数、可选柔和提示音、切页防跳帧、镜像 / 参考线 / 灰度 / 线稿深度切换，以及结束后可点击回溯的练习回顾接触表。
+- **创作工作台与导航升级**：参考画板显示发送序号（`1/2/3`）与当前机位，支持「换一组」、一键清空并撤销及**一键导出高分参考拼图 PNG**；全局 `⌘K` / `Ctrl+K` 命令面板支持中英日越模糊检索并直达 12 个图库与常用命令；服装/动画服装新增色卡筛选，生成记录页新增模式筛选、关键词搜索与所用参考图溯源。
+- **新增越南语（Tiếng Việt）界面与文档**（感谢 [@dung997tb](https://github.com/dung997tb) 贡献 #24）：完整覆盖全部 774 条界面词条、动态格式化文本、CSS 状态文案、移动端 320px/390px 回归测试与 [README.vi.md](README.vi.md)。
+- **代码架构重构与文档翻新**：新增 `src/catalog.js` 单一数据源，拆出 `palette.js`、`sketch.js`、`command-palette.js`、`board-export.js` 独立模块并完整解包格式化源码；扁平化去重 `src/style.css`（减少 344 个冗余规则块、统一 12 库 `--cat-color` 色板）；将 `build.py` / `post.py` / `seo.py` 改为显式模块调用并移除 `exec()` 胶水，新增离线构建与 CSP 回归测试接入 CI；四语 README 与高清截图全面翻新。
+
 ### 2026-11-24 · v1.3.2
 
 - 官方声明扩围：冒充名单新增 posewear.art（克隆本站并设登录与收费套餐）。重申：官方只有 posewear.pages.dev，免费、无需注册账号、没有收费套餐；凡是要登录、付费的「PoseWear」都是冒充。
@@ -69,6 +97,34 @@
 
 ## English
 
+### 2026-11-29 · v1.5.2
+
+- **Dedicated Hair & Scene Studio Sections with Local Upload** (thanks [@Char1e5Chen](https://github.com/Char1e5Chen) in #36): promoted Hairstyle (`#wbHair`) and Scene (`#wbScene`) into standalone Studio rail sections supporting both library picks and custom local image upload / drag-and-drop (up to 2 per slot), fully integrated with the Infinite Spatial Canvas, Reference Board PNG export, and IndexedDB history save/restore; added canonical ordering (hair → scene → others), dedicated bilingual hair/scene reference prompts, 5-language UI parity, and full regression coverage.
+- **Local Engine Docs Update** (#23): supplemented `docs/local-engines.md` with the exact AMD 780M + Vulkan benchmark checkpoint (`chilloutmix_NiPrunedFp16Fix.safetensors`), ControlNet Depth vs. line-art weight guidance, and the one-click Local Gateway custom relay setup.
+
+### 2026-11-28 · v1.5.1
+
+- **Infinite Spatial Canvas Production Polish**: added smooth Figma-style exponential wheel/pinch zoom, two-finger trackpad pan, and tablet two-finger touch pinch; added `ResizeObserver` for hidden-tab reveal resync; added 360° dynamic left/right Bézier port routing, draggable & clickable pinned output iterations with non-overlapping spacing, one-click Output Hub download (`↓`), and live Output Hub / Zen button state sync (`syncMeta`); prevented `Space`-pan page scroll / blur lock and pruned desktop-only HUD controls on sample & compact mobile views.
+- **Filter Calibration, Import Hardening & Full-Site QA**: calibrated `#pwSil` and `#pwNotan3` SVG thresholds so light studio backdrops remain crisp white while figures read as sharp silhouettes; hardened recipe JSON import with 2MB cap, strict slot sanitization, and empty-import rejection; fixed card resize handle DOM semantics (`<i class="cv-rsz">`) and 5-language prompt-only recipe labels — passing **23 / 23** offline & full-site suites (`v12`–`v18` + all studio regressions).
+
+### 2026-11-28 · v1.5.0
+
+- **Infinite Spatial Canvas Studio**: upgraded the center reference board into a true pan-and-zoom infinite canvas (`35%–240%`, cursor-centered wheel zoom, dynamic dot-matrix parallax) with draggable/resizable reference cards, quick hover actions (replace / angle / canvas mirror / remove), **prompt-linked art-direction sticky notes** (double-click empty space to drop, live `↳ Prompt` injection), **semantic Bézier flow wires**, a live aspect-ratio **Output Preview Hub** with pinned result iterations, Auto-Arrange (Tidy), Fit to View (`0`), and **Zen Focus Canvas** mode — with automatic overflow-free compact flow below `560px`.
+- **Side-by-Side Reference Compare Studio (2–4 items)**: added `src/compare.js` accessible from the batch bar, floating workspace dock, and `⌘K` palette, featuring synced horizontal flip (`H`), composition grids (`G`), grayscale / 3-tone Notan (`B`), silhouette (`U`), line-art ↔ depth toggle (`V`), plus per-card inline angle switching and quick actions.
+- **3-Tone Notan & Silhouette Inspection**: added pure inline SVG `<filter>` pipelines for 3-tone Notan value blocks (`B` cycle) and Silhouette contour checks (`U`, with dedicated depth-map silhouette support) across Lightbox, Gesture Studio, and Compare Studio — zero CORS taint, strict-CSP safe.
+- **Named Studio Recipes & Character Profiles**: added `src/recipes.js` (`localStorage['wbRecipes']`, up to 60 recipes) with thumbnail collages, full reload, **Keep Current Pose** character/outfit swap, delete with Undo, and JSON export/import backup.
+- **Expanded Creative Controls & Multi-Ecosystem Prompt Export**: expanded to **12 art styles** (adding Magazine, Concept Art, Character Turnaround Sheet, Manga Ink, 3D Figurine, Neon Night), added **9 camera framing/lens presets**, **negative prompts with one-click defaults**, **Copy Board PNG directly to clipboard**, and formatted prompt export for **Midjourney (`--no` / `--ar`)**, **SD / NovelAI tags**, and **Structured JSON**.
+- **2026 Frontier Models, Custom Relay Presets & ComfyUI Multi-Ref Templates**: updated OpenAI (`gpt-image-2.5`), Gemini (`gemini-nano-banana-2.1` / `3.1`), and Seedream `5.5 / 5.0` model lists; added 5 one-click custom relay presets (xAI Grok, FLUX.2, Qwen-Image, Gemini Relay, Local Gateway); extended `scripts/local-engine.mjs` to support `inputs.prompt` nodes and bundled `depth-controlnet-api.json` and 3-reference `multi-ref-qwen-edit-api.json` ComfyUI templates.
+- **Turkish Locale (`Türkçe`) & Windows Compatibility**: includes Turkish UI & `README.tr.md` (contributed by [@Burakceliks](https://github.com/Burakceliks) in #32), full 5-language (`zh/en/ja/vi/tr`) parity for all new features, Windows offline test fixes (#33), and 14/14 passing offline regression suites.
+
+### 2026-11-25 · v1.4.0
+
+- **Artist Lightbox Studio**: added 2× zoom & drag-to-pan (`Z` / double-click), horizontal mirror (`H`), rule-of-thirds and center-axis composition grids (`G`), grayscale luminance study (`B`), center-weighted 5-swatch auto color palette (click to copy `#HEX`), and live same-angle line-art × depth split compare (`V`).
+- **Fullscreen Gesture Drawing Studio**: launch distraction-free timed sessions from the current filtered gallery with `30s / 60s / 2m / 5m` timers, `5 / 10 / 20 / Endless` decks, optional chime, tab-switch timer guard, mirror / grid / grayscale / depth-flip tools, and a clickable session recap sheet.
+- **Creative Studio & Navigation Upgrades**: reference board cards now show send indices (`1/2/3`) and camera angles, with Shuffle, Clear with Undo, and **one-click high-DPI reference board PNG export**; added the global `⌘K` / `Ctrl+K` Command Palette with multilingual search across all 12 libraries and actions; added visual color swatch filters for outfits, plus mode filters, prompt/model search, and clickable reference thumbnails in Generation History.
+- **Vietnamese UI & README (`Tiếng Việt`)** (contributed by [@dung997tb](https://github.com/dung997tb) in #24): full coverage across all 774 UI dictionary keys, dynamic formatters, CSS status copy, 320px/390px mobile locale tests, and [README.vi.md](README.vi.md).
+- **Architecture Refactor & README Renovation**: consolidated registries into `src/catalog.js`, extracted `palette.js`, `sketch.js`, `command-palette.js`, and `board-export.js`, unpacked and formatted monolithic scripts, flattened `src/style.css` (−344 redundant blocks, unified `--cat-color` palette), replaced Python `exec()` glue in `build.py` / `post.py` / `seo.py` with explicit module calls and CI pipeline/CSP tests, and renovated all four READMEs with Retina screenshots.
+
 ### 2026-11-24 · v1.3.2
 
 - Impersonation notice expanded: posewear.art (a clone with sign-in and paid plans) is now named too. The only official site is posewear.pages.dev — free, with no accounts and no paid plans; any "PoseWear" asking you to sign in or pay is an impostor.
@@ -130,6 +186,34 @@
 <a id="ja"></a>
 
 ## 日本語
+
+### 2026-11-29 · v1.5.2
+
+- **スタジオに独立した「髪型／背景」素材セクション＆ローカルアップロードを追加**（[@Char1e5Chen](https://github.com/Char1e5Chen) の提案 #36 に感謝）：スタジオ左欄に独立した髪型（`#wbHair`）・背景（`#wbScene`）セクションを追加し、素材集からの選択に加えてローカル画像のアップロード／ドラッグ＆ドロップ（各最大 2 枚）に対応。無限空間キャンバス・ボード PNG 書出・生成履歴の保存／再利用と完全連携し、正規の送信順（髪型 → 背景 → その他）および中英専用の髪型・背景プロンプト生成と 5 言語対応を実装。
+- **ローカルエンジン手順の拡充**（#23）：`docs/local-engines.md` に AMD 780M + Vulkan 実測モデル名（`chilloutmix_NiPrunedFp16Fix.safetensors`）、ControlNet 深度／線画ウェイトの目安、およびワンクリック「ローカルゲートウェイ」接続手順を追記。
+
+### 2026-11-28 · v1.5.1
+
+- **無限空間キャンバスの本番品質ブラッシュアップ**：トラックパッド連続ズーム・二本指パン・タブレット二本指ピンチ対応、非表示タブ切替時の `ResizeObserver` 再同期、360° 左右ポート自動ルーティング、ドラッグ＆クリック可能な生成結果ノード（重複防止間隔）と出力ノード直ダウンロード（`↓`）、生成ボタン・ビジー状態のリアルタイム同期、`Space` パン時のスクロール防止およびモバイル／サンプル画面の不要 HUD 整理を実施。
+- **フィルター校正・JSON 安全検証・全 23 スイート合格**：`#pwSil`／`#pwNotan3` の閾値を校正し明るいスタジオ背景で人物シルエットを鮮明化；レシピ JSON 読込に 2MB 上限・スロット厳格サニタイズ・空ファイル拒否を追加；カードリサイズ要素の DOM 構造と 5 言語訳を修正し、オフライン＋全サイト **23 / 23 スイート**全合格を達成。
+
+### 2026-11-28 · v1.5.0
+
+- **無限空間キャンバススタジオ（Infinite Spatial Canvas）**：中央リファレンスボードをパン＆カーソル中心ズーム（`35%–240%`）対応の無限キャンバスへ刷新。カードの自由ドラッグ＆リサイズ、ホバー操作バー（差替／アングル／反転／削除）、**プロンプト連動アートディレクション付箋**（空白ダブルクリックで追加・`↳ プロンプト` リアルタイム注入）、**セマンティック・ベジェ配線**、比率連動の**出力プレビューノード＆生成結果ピン留め**、自動整列（整列）、全体表示（`0`）、集中フルキャンバス（集中）を搭載。560px 未満のスマホでは自動でコンパクト配置へ切替。
+- **最大 4 枚同画面リファレンス比較スタジオ**：`src/compare.js` を追加。一括選択バー・創作パネル・`⌘K` から起動でき、左右反転（`H`）・構図ガイド（`G`）・グレースケール／3 階調明度（`B`）・シルエット（`U`）・線画↔深度切替（`V`）を一括同期、カード個別のアングル切替にも対応。
+- **3 階調ノータン明度＆シルエット輪郭チェック**：純 SVG `<filter>` による 3 階調明度ブロック（`B` 循環）とシルエット確認（`U`、深度画像専用モード付き）をプレビュー・クロッキー・同画面比較へ導入（CORS 制限なし・厳格 CSP 準拠）。
+- **スタイルレシピ＆キャラ設定保存**：`src/recipes.js`（`localStorage['wbRecipes']`・最大 60 件）を追加。サムネイル一覧、全復元、**現在のポーズを保ったままキャラと衣装だけ差し替え**、削除の元に戻す、JSON バックアップ書出／読込に対応。
+- **12 画風・9 カメラプリセット・ネガティブプロンプト・多形式コピー＆PNG 直接コピー**：画風を 12 種（雑誌グラビア・ゲーム原画・三面図・モノクロ漫画・3D フィギュア・ネオン夜景を追加）へ拡充し、カメラ画角、定番ネガティブプロンプト入力、**ボード PNG のクリップボード直接コピー**、**Midjourney／SD・NovelAI タグ／構造化 JSON** 形式エクスポートに対応。
+- **2026 最新モデル・中継プリセット＆ComfyUI 複数参照テンプレート**：OpenAI `gpt-image-2.5`、Gemini `gemini-nano-banana-2.1`、Seedream `5.5 / 5.0` 候補を更新し、5 種のカスタム中継プリセットを追加。ローカルエンジンが `inputs.prompt` に対応し、`depth-controlnet-api.json` と 3 枚参照 `multi-ref-qwen-edit-api.json` テンプレートを同梱。
+- **トルコ語（Türkçe）UI＆Windows テスト互換**：[@Burakceliks](https://github.com/Burakceliks) 貢献のトルコ語 UI／`README.tr.md`（#32）と Windows 互換修正（#33）を収録し、全機能を 5 言語完全同期・14 スイートのオフライン回帰テスト全合格を確認。
+
+### 2026-11-25 · v1.4.0
+
+- **作画向けプレビュービューア**：2× 拡大＆ドラッグ移動（`Z`／ダブルクリック）、左右反転（`H`）、三分割・中央赤軸構図ガイド（`G`）、グレースケール明度確認（`B`）、カラー写真からの中央重視 5 色自動パレット抽出（クリックで `#HEX` コピー）、同アングル線画 × 深度マップのリアルタイム重ね比較（`V`）を追加。
+- **全画面クロッキー練習（Gesture Studio）**：絞り込み中の素材集からそのまま集中練習を開始可能。`30s / 60s / 2m / 5m` タイマー、`5 / 10 / 20 / 無制限` 枚数、チャイム音、タブ切替時のタイマー保護、反転／ガイド／明度／深度切替、終了後のクリック可能な振り返り一覧を搭載。
+- **創作スタジオとナビゲーション強化**：リファレンスボードに送信番号（`1/2/3`）とアングルを表示し、「別の組み合わせ」、元に戻せる一括クリア、**高解像度ボード PNG 書き出し**に対応。どこからでも開ける `⌘K` / `Ctrl+K` コマンドパレット、衣装の色スウォッチ絞り込み、生成履歴のモード絞り込み・検索・使用参考画像サムネイルを追加。
+- **ベトナム語（Tiếng Việt）UI と README を追加**（[@dung997tb](https://github.com/dung997tb) による #24 コントリビュート）：全 774 件の UI 辞書、動的フォーマット、CSS 文言、320px/390px モバイル回帰テストおよび [README.vi.md](README.vi.md) を完全対応。
+- **アーキテクチャ刷新と README 全面改訂**：`src/catalog.js` への設定集約、`palette.js` / `sketch.js` / `command-palette.js` / `board-export.js` のモジュール分離とソース整形、`src/style.css` の平坦化・重複削減（−344 ブロック、`--cat-color` 統一）、`build.py` / `post.py` / `seo.py` の `exec()` 撤廃と CI ビルド／CSP テスト追加、4 言語 README と高解像度スクリーンショットを刷新。
 
 ### 2026-11-24 · v1.3.2
 

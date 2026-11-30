@@ -1,6 +1,6 @@
 # AGENTS.md — 衣姿 PoseWear 开发与交接手册
 
-给接手本项目的开发者 / AI 看的运行手册。用户向说明在 README.md（三语），这里只讲怎么开发、构建、测试、部署和避坑。
+给接手本项目的开发者 / AI 看的运行手册。用户向说明在 README.md（五语：中/英/日/越/土），这里只讲怎么开发、构建、测试、部署和避坑。
 
 ## 项目速览
 
@@ -13,13 +13,21 @@
 
 | 路径 | 职责 |
 |---|---|
-| `build.py` | 构建主入口：读 `assets-raw` 数据 → 生成每库 JSON、图片变体、SEO 页；内部依次 exec `post.py`、`seo.py` |
-| `post.py` | 后处理：资源指纹（`/assets/<name>.<hash>.js|json`）、`_headers`（含 CSP）、index.html 组装 |
-| `seo.py` | 每库/每条目的静态 SEO 落地页 |
+| `build.py` | 构建主入口：读 `assets-raw` 数据 → 生成每库 JSON、图片变体，显式调用 `post.run(ctx)` |
+| `post.py` | 后处理模块（`post.run(ctx)`）：资源指纹（`/assets/<name>.<hash>.js|json`）、`sw.js` 预缓存、`_headers`（含 CSP）、`index.html` 组装，并调用 `seo.run(ctx)` |
+| `seo.py` | 静态 SEO 落地页模块（`seo.run(ctx)`）：中英文首页/分类/标签/详情页与站点地图 |
 | `src/index.html` | 单页骨架（所有栏目、试穿台、托盘、弹窗的 DOM 都在这里） |
+| `src/catalog.js` | `window.PoseWearCatalog` 单一数据源：12 库注册表、筛选与配色、槽位映射与通用 DOM/存储工具 |
 | `src/app.js` | 图库 SPA：栏目切换、筛选、卡片、灯箱、收藏、组合与**悬浮生图工作台**（托盘） |
+| `src/palette.js` | 灯箱主色调提取与色卡渲染（`window.PoseWearPalette`） |
+| `src/sketch.js` | 全屏速写定时练习工作室（`window.PoseWearSketch`） |
+| `src/command-palette.js` | 全局 `⌘K` 命令面板（`window.PoseWearCommandPalette`） |
+| `src/compare.js` | 2–4 图同屏参考对比工作室（`window.PoseWearCompare`，含同步镜像/参考线/三阶明度/剪影/线稿深度切换） |
+| `src/board-export.js` | 参考画板高分 PNG 拼贴导出与剪贴板直拷（`window.PoseWearBoardExport`） |
+| `src/recipes.js` | 工作台造型方案与角色档案管理（`window.PoseWearRecipes`，`localStorage['wbRecipes']`、保留姿势换角与 JSON 导入导出） |
+| `src/canvas.js` | 工作台无限空间画布引擎（`window.PoseWearCanvas`，平移缩放、自由拖拽/缩放参考卡、可注入提示词的导演便签、语义连线、输出节点与专注画布） |
 | `src/references.js` | 浏览器与 MCP 共用选定视角、公开图片地址与复制文本的格式 |
-| `src/i18n.js` | 中英日界面词条与语言切换，`pwUiLocale` 独立于提示词设置 |
+| `src/i18n.js` | 中英日越土界面词条与语言切换，`pwUiLocale` 独立于提示词设置 |
 | `src/studio.js` | 工作台选材、提示词、生成与结果；对外接口是 `window.WB` |
 | `src/image-providers.js` | 悬浮及完整工作台共用的生图服务商协议、连接测试和错误解析 |
 | `src/theme.js` | 首屏外观、系统主题与用户选择的同步 |
@@ -113,12 +121,12 @@ U=http://127.0.0.1:8902 npm test
 - 图片缓存策略：图库图片路径（/p/ /c/ /a/ /r/ /e/ /y/ /s/ /l/ /t/ /f/ /o/）与 R2 对象一律 `max-age=31536000, immutable`（图片按 ID 寻址、内容不变）；只有 HTML 与 sw.js 走 revalidate/no-cache。勿把图片改回 must-revalidate。
 - 公告、应用更新和最近操作由 `#noticeMenu` 集中展示。素材来源与许可位于页脚 `#credits`。
 - `copyRefs` 默认开启。卡片、灯箱、悬浮及完整工作台复用同一参考图格式。保留选定的 `angles` 视角和原站热链，本地上传图在复制文本中提示用户另附。
-- localStorage 键：`wbCfg`、`wbSel`（试穿台选材）、`sel`（组合）、`fav`、`theme`、`lang` 等，改名即丢用户数据，慎改。
+- localStorage 键：`wbCfg`、`wbSel`（试穿台选材）、`wbRecipes`（工作台造型方案）、`wbShot`、`sel`（组合）、`fav`、`theme`、`lang` 等，改名即丢用户数据，慎改。
 
 ## 约定
 
-- 默认 UI 文案简体中文，同时维护英文、日文词条；品牌红 `#ff2442` 点缀、白底干净、**不用黄色/金色**；页面忌文字堆砌。
+- 默认 UI 文案简体中文，同时维护英文、日文、越南文、土耳其文词条；品牌红 `#ff2442` 点缀、白底干净、**不用黄色/金色**；页面忌文字堆砌。
 - 提交：显式列文件路径提交，**不要 `git add -A`**（工作区常有 dist-assets 等大目录未跟踪）。
-- 发版：三语 README 更新日志各加一条（中/英/日），GitHub Release 用 API 建，tag 形如 `v1.2.1`。
+- 发版：五语 README 版本号与 `CHANGELOG.md` 同步更新，GitHub Release 用 API 建，tag 形如 `v1.4.0`。
 - 生产红线：部署、合并 PR、回议题已获维护者长期授权（2026-11-22）；新功能/动架构/花钱的事先问维护者。
 - Web Analytics：代码已支持（`POSEWEAR_WA_TOKEN` 构建注入 + CSP 放行），差 Cloudflare 后台 Pages → posewear → Metrics 开启或给站点令牌，开后验 beacon 上线。
