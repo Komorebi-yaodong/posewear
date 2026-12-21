@@ -27,6 +27,7 @@ CLIENT_FILES = [
     'board-export.js',
     'recipes.js',
     'canvas.js',
+    'studio-styles.webp',
     'studio.js',
     'history.js',
 ]
